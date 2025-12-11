@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  reverse-proxy:
+    image: nginx:latest
+    container_name: reverse-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - vtiger_net
+
+networks:
+  vtiger_net:
+    external: true
+

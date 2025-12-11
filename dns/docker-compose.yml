@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  bind9:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: bind9
+    volumes:
+      - ./named.conf:/etc/bind/named.conf:ro
+      - ./db.clientes.local:/etc/bind/db.clientes.local:ro
+    networks:
+      - vtiger_net
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    restart: unless-stopped
+
+networks:
+  vtiger_net:
+    external: true

@@ -1,0 +1,15 @@
+$TTL    604800
+@       IN      SOA     ns1.clientes.local. admin.clientes.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+; Nameservers
+@       IN      NS      ns1.clientes.local.
+
+; A records
+ns1     IN      A       172.20.10.10
+
+cliente-empresa-a.com.   IN      A       172.20.10.10
+cliente-empresa-b.com.   IN      A       172.20.10.10

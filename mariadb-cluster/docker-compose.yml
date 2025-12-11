@@ -1,0 +1,50 @@
+services:
+  mariadb-master:
+    image: mariadb:latest
+    container_name: mariadb-master
+    environment:
+      - MARIADB_ROOT_PASSWORD=1234
+      - MARIADB_USER=vtiger
+      - MARIADB_PASSWORD=1234
+    volumes:
+      - mariadb-master_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --server-id=1 --log-bin=mysql-bin --binlog-format=ROW --log-slave-updates=1 --sync-binlog=1 --relay-log=mysql-relay-bin
+
+  mariadb_slave1:
+    image: mariadb:latest
+    container_name: mariadb_slave1
+    environment:
+      - MARIADB_ROOT_PASSWORD=1234
+      - MARIADB_REPLICATION_USER=replica
+      - MARIADB_REPLICATION_PASSWORD=replica123
+    depends_on:
+      - mariadb-master
+    volumes:
+      - mariadb_slave1_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --server-id=2 --relay-log=mysql-relay-bin --read-only=1
+
+  mariadb_slave2:
+    image: mariadb:latest
+    container_name: mariadb_slave2
+    environment:
+      - MARIADB_ROOT_PASSWORD=1234
+      - MARIADB_REPLICATION_USER=replica
+      - MARIADB_REPLICATION_PASSWORD=replica123
+    depends_on:
+      - mariadb-master
+    volumes:
+      - mariadb_slave2_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --server-id=3 --relay-log=mysql-relay-bin --read-only=1
+
+volumes:
+  mariadb-master_data:
+  mariadb_slave1_data:
+  mariadb_slave2_data:
+
+networks:
+  default:
+    external:
+      name: vtiger_net
